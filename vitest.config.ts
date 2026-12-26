@@ -2,7 +2,8 @@ import { readFileSync } from "node:fs";
 import { defineConfig } from "vitest/config";
 
 // 純粋ロジック（PBKDF2・バリデーション・招待期限・MIME）をNode上でテストする。
-// D1/R2やHonoルートの結合確認は `docker compose up`（wrangler dev）で行う。
+// Honoのルートは app.test.ts が node:sqlite 製の偽D1で通す（要 Node 22.13 以上）。
+// R2・Gmail や Workers 上での動きは `docker compose up`（wrangler dev）で確認する。
 export default defineConfig({
   plugins: [
     // wrangler.jsonc の rules（CSS/SVG/client.js を文字列として import）と同じ扱いにする。
